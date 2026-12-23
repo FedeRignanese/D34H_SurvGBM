@@ -1,0 +1,143 @@
+method: grid
+
+metric:
+  name: val_c_index
+  goal: maximize
+
+parameters:
+  # training length & early stopping
+  n_epochs:
+    values:
+      - 50
+  early_stop:
+    values:
+      - true
+  es_metric:
+    values:
+      - [val_c_index]
+  es_metric_dir:
+    values:
+      - [maximize]
+  patience:
+    values:
+      - 5
+  val_cadence:
+    values:
+      - 1
+  seed:
+    values:
+      - 42
+  mode:
+    values:
+      - cv_best_heldout
+  n_folds:
+    values:
+      - 5
+
+  # batching
+  batch_size:
+    values:
+      - 32
+  accum_batch_size:
+    values:
+      - null
+
+  # model architecture
+  hidden_layers_units:
+    values:
+      - [64]
+  activation:
+    values:
+      - relu
+  dropout:
+    values:
+      - 0.2
+  layer_norm:
+    values:
+      - true
+  weights_init:
+    values:
+      - xavier_normal
+
+  # regularization
+  l1:
+    values:
+      - 1e-4
+  l2:
+    values:
+      - 0
+
+  # optimizer & learning rate
+  optimizer:
+    values:
+      - adamw
+  lr:
+    values:
+      - 5e-4
+  lr_scheduler:
+    values:
+      - cosine
+  lr_restart:
+    values:
+      - false
+  lr_warmup:
+    values:
+      - false
+
+  # modality & fusion
+  modality:
+    values:
+      - wsi
+  fusion:
+    values:
+      - concat
+
+  # embeddings granularity
+  emb_granularity:
+    values:
+      - SLIDE
+  repr_granularity:
+    values:
+      - SLIDE
+
+  # clinical / RNA (not used but kept for schema compatibility)
+  clin_rna_proj_dim:
+    values:
+      - null
+
+  # WSI
+  wsi_source:
+    values:
+      - TITAN
+  wsi_proj_dim:
+    values:
+      - 512
+
+  # MIL parameters (disabled / not used)
+  mil_encoder:
+    values:
+      - null
+  mil_num_classes:
+    values:
+      - null
+  mil_pretrained:
+    values:
+      - null
+  mil_freeze_backbone:
+    values:
+      - null
+  mil_gate:
+    values:
+      - null
+  mil_embed_dim:
+    values:
+      - null
+  mil_attn_dim:
+    values:
+      - null
+  mil_num_fc_layers:
+    values:
+      - null
+  mil_dropout:
+    values:
+      - null

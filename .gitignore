@@ -1,0 +1,82 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+env/
+.venv/
+.env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Test coverage reports
+htmlcov/
+.coverage
+.tox/
+.nox/
+
+# Pytest cache
+.pytest_cache/
+
+# mypy, pytype, and other type checker files
+.mypy_cache/
+.dmypy.json
+.pytype/
+
+# Pylint, Bandit, Flake8, Ruff, etc.
+.pylint.d/
+.bandit/
+.cache/
+ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs and outputs
+logs/
+*.log
+
+# Checkpoints, models, or output directories
+checkpoints/
+outputs/
+output/
+runs/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Notebook export artifacts
+*.nbconvert.ipynb
+
+# Secrets / environment config
+.env
+.env.*
+
+# VS Code local settings (optional)
+.settings/
+
+# macOS/Linux/Windows trash files
+.DS_Store
+Thumbs.db
+wandb/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.ipynb
+outputs/
+.DS_Store
+wandb/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.ipynb
+outputs/
+.DS_Store

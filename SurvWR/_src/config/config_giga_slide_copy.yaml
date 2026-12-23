@@ -1,0 +1,41 @@
+WANDB_API_KEY: null  # read from the WANDB_API_KEY environment variable
+WANDB_PROJ_NAME: "D34H_prova"
+
+SEED: 42
+TEST_CENTERS: ["27", "41"]
+TASK: "survival"
+
+# MODALITY: "wsi_rna"                     # wsi vs wsi_rna (vs multimodal)
+# VALIDATION_MODE: "cv"           # cv or cv_heldout or train_test
+
+# WSI 
+WSI_SOURCE: "GIGAPATH"              # giga vs uni vs resnet
+EMB_GRANULARITY: "SLIDE"            # slide vs patch
+REPR_GRANULARITY: "SLIDE"           # slide vs patient
+# MULTIMODAL
+FUSION: "concat"                    # concat
+MRNA_EMB_DIM: 500                   # 10, 100, 200, 500
+
+DEBUG_MODE: false
+# HYPERPARAMS TUNING CV SWEEP
+N_FOLDS_CV: 20
+BEST_FOLDS_IDX: []  # [11, 17, 21, 25, 35]
+#N_RUNS_WANDB: 50
+VALIDATION_CADENCE: 1
+
+
+# PATHS
+OS_METADATA_PATH: "/D34H_CNSt_aizoOn/data/TCGA-GBM/clinical_data/TCGA-GBM_OS_WSI-mRNA-info.csv"
+CLIN_PATH: "/D34H_CNSt_aizoOn/data/TCGA-GBM/clinical_data/TCGA-GBM_clinical_patient_bcr-xml.csv"
+MRNA_PATH: "/D34H_CNSt_aizoOn/data/TCGA-GBM/mRNA/TCGA-GBM-GDC-mRNA.csv" 
+MRNA_EMB_PATH: "/D34H_CNSt_aizoOn/data/TCGA-GBM/mRNA/embeddings"
+
+
+WSI_EMB_PATHS:
+  GIGAPATH:
+    SLIDE: "/D34H_CNSt_aizoOn/data/TCGA-GBM/slide_embeddings_gigapath"
+
+
+OUTPATH: "/D34H_CNSt_aizoOn/code/frignanese/d34h-fbk-aizoon_cnst/outputs"
+
+

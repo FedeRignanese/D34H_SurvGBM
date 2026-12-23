@@ -1,0 +1,83 @@
+method: grid
+
+metric:
+  name: val_c_index
+  goal: maximize
+
+parameters:
+  # training length & early stopping
+  n_epochs:
+    values:
+      - 50         # 19
+  early_stop:
+    values:
+      - true       # False
+  es_metric:
+    values:
+      - [val_c_index]
+  es_metric_dir:
+    values:
+      - [maximize]
+  patience:
+    values:
+      - 5
+
+  batch_size:
+    values:
+      - 1
+  accum_batch_size:
+    values:
+      - 64 
+    
+  # model size & initialization
+  weights_init:
+    values:
+      - xavier_normal
+  hidden_layers_units:
+    values:
+      - [64] 
+  # linear layer projection of input features for wsi
+  wsi_shared_hidden_dim:
+    values:
+      - 128    # Tried 1024 but more overfitting (from train:0.77, val:0.62 to train:0.82, val:0.64)
+  # linear layer projection of input features for clinical & RNAseq before fusion
+  shared_hidden_dim:
+    values:
+      - null
+      
+  # regularization
+  layer_norm:
+    values:
+      - true
+  l1:
+    values:
+      - 1e-4
+  l2:
+    values:
+      - 0     # NOTE: with adamW, weight_decay has same effect. Set one or the other
+  
+  # optimizer + lr
+  optimizer:
+    values:
+      - adamw     # with weight_decay = 1e-4
+  dropout:
+    values:
+      - 0.4
+  activation:
+    values:
+      - relu
+  lr:
+    values:
+      - 1e-4
+  
+  lr_scheduler:
+    values:
+      - null
+  lr_restart:
+    values:
+      - false
+  lr_warmup:
+    values:
+      - false
+  
+  

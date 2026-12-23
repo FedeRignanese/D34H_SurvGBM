@@ -1,0 +1,138 @@
+method: grid
+
+metric:
+  name: val_c_index
+  goal: maximize
+
+parameters:
+  # training length & early stopping
+  n_epochs:
+    values:
+      - 50
+  early_stop:
+    values:
+      - true
+  es_metric:
+    values:
+      - [val_c_index]
+  es_metric_dir:
+    values:
+      - [maximize]
+  patience:
+    values:
+      - 5
+  val_cadence:
+    values:
+      - 1
+  seed:
+    values:
+      - 42
+  mode:
+    values:
+      - cv
+  n_folds:
+    values:
+      - 5
+
+  # batching
+  batch_size:
+    values:
+      - null
+  accum_batch_size:
+    values:
+      - 32
+
+  # model architecture
+  hidden_layers_units:
+    values:
+      - []        # linear probe
+  activation:
+    values:
+      - relu
+  dropout:
+    values:
+      - 0.2
+  layer_norm:
+    values:
+      - true
+  weights_init:
+    values:
+      - xavier_normal
+
+  # regularization
+  l1:
+    values:
+      - 1e-4
+  l2:
+    values:
+      - 0
+
+  # optimizer & learning rate
+  optimizer:
+    values:
+      - adamw
+  lr:
+    values:
+      - 5e-4
+  lr_scheduler:
+    values:
+      - cosine
+  lr_restart:
+    values:
+      - false
+  lr_warmup:
+    values:
+      - false
+
+  # modality & fusion
+  modality:
+    values:
+      - wsi
+  fusion:
+    values:
+      - concat
+
+  # embeddings granularity
+  emb_granularity:
+    values:
+      - PATCH
+  repr_granularity:
+    values:
+      - SLIDE
+
+  # WSI
+  wsi_source:
+    values:
+      - RESNET50
+  wsi_proj_dim:
+    values:
+      - 256
+
+  # MIL parameters
+  mil_encoder:
+    values:
+      - abmil
+  mil_num_classes:
+    values:
+      - 1
+  mil_pretrained:
+    values:
+      - false
+  mil_freeze_backbone:
+    values:
+      - false
+  mil_gate:
+    values:
+      - true
+  mil_embed_dim:
+    values:
+      - 1024
+  mil_attn_dim:
+    values:
+      - 384
+  mil_num_fc_layers:
+    values:
+      - 1
+  mil_dropout:
+    values:
+      - 0.25
